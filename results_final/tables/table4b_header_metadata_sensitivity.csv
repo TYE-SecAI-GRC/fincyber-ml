@@ -1,0 +1,7 @@
+model,False,True
+autoencoder,0.052,0.135
+isolation_forest,0.011,0.011
+lightgbm,0.816,0.772
+logreg,0.279,0.269
+random_forest,0.522,0.485
+xgboost,0.784,0.696

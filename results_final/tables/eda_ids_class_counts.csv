@@ -1,0 +1,15 @@
+,source_rows,kept_distinct_rows
+Web Attack - Sql Injection,50,50
+Web Attack - XSS,116,116
+Web Attack - Brute Force,260,260
+DDoS LOIC-UDP,2382,2382
+DoS Slowloris,10274,9265
+DoS GoldenEye,26861,26861
+SSH-Patator,92648,59734
+Bot,96154,59861
+DoS Slowhttptest,105550,51
+FTP-Patator,190300,48
+DDoS LOIC-HTTP,289328,59818
+DDoS HOIC,1074379,59814
+DoS Hulk,1802966,59891
+Benign,10000000,585876

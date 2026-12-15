@@ -1,0 +1,39 @@
+paths:
+  lycos18_csv: data/synthetic/lycos_synth.csv
+  baf_dir: data/synthetic/baf
+  processed: data/synthetic/processed
+  results: results_synthetic
+seeds: [0]
+fpr_budgets: {fpr1: 0.01, fpr5: 0.05}
+ids:
+  sample_rows: 50000
+  benign_rows: 40000
+  attack_cap_per_class: 2000
+  chunksize: 20000
+  families:
+    brute_force: ["FTP-Patator", "SSH-Patator"]
+    web: ["Web Attack - Brute Force", "Web Attack - XSS", "Web Attack - Sql Injection"]
+    dos: ["DoS Hulk", "DoS GoldenEye", "DoS Slowloris", "DoS Slowhttptest"]
+    ddos: ["DDoS HOIC", "DDoS LOIC-HTTP", "DDoS LOIC-UDP"]
+    botnet: ["Bot"]
+  identifier_patterns: ["flow_id", "flowid", "src_ip", "dst_ip", "source_ip", "destination_ip", "ip_src", "ip_dst", "src_port", "source_port", "sport", "timestamp", "time_stamp"]
+  header_patterns: ["dst_port", "destination_port", "dport", "protocol", "ip_prot", "proto"]
+  test_benign_frac: 0.2
+  val_benign_frac: 0.2
+baf:
+  base_file: Base
+  drift_variant: Variant V
+  train_months: [0, 1, 2, 3, 4]
+  val_months: [5]
+  test_months: [6, 7]
+  mutable_features: ["name_email_similarity", "email_is_free", "phone_home_valid", "phone_mobile_valid", "session_length_in_minutes", "device_os", "keep_alive_session", "has_other_cards", "proposed_credit_limit", "foreign_request", "source"]
+  perturbation_budgets: [1, 2]
+  perturbation_trials: 3
+monitoring:
+  window_size: 1000
+  noise_boot: 5
+  burn_in_months: [2, 3]     # BAF: months used to calibrate firing thresholds (not monitored)
+  label_delay_months: 2
+  recall_drop_delta: 0.10
+models:
+  fast: true

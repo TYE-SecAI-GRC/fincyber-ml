@@ -1,0 +1,7 @@
+family,dst_port
+botnet,1
+web,1
+ddos,2
+brute_force,2
+dos,2
+benign,7771

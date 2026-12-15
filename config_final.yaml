@@ -1,0 +1,52 @@
+# Edit the two data paths, then run `python run_all.py` (or each script on its own).
+paths:
+  lycos18_csv: data/raw/LycoS18_dataset.csv        # LycoS-Unicas-IDS2018 (Cantone et al., 2024)
+  baf_dir: data/raw/baf                             # folder with Base.csv and Variant I-V csv/parquet
+  processed: data/processed
+  results: results_final
+
+seeds: [0, 1, 2]                # three repeats
+fpr_budgets: {fpr1: 0.01, fpr5: 0.05}
+
+ids:
+  sample_rows: 1000000          # target size of the stratified working sample
+  benign_rows: 700000           # benign flows kept (stratified by original benign row order)
+  attack_cap_per_class: 60000   # cap per attack class; small classes are kept whole
+  chunksize: 500000
+  # attack class -> family used for leave-one-family-out (LOAO)
+  families:
+    brute_force: ["FTP-Patator", "SSH-Patator"]
+    web: ["Web Attack - Brute Force", "Web Attack - XSS", "Web Attack - Sql Injection"]
+    dos: ["DoS Hulk", "DoS GoldenEye", "DoS Slowloris", "DoS Slowhttptest"]
+    ddos: ["DDoS HOIC", "DDoS LOIC-HTTP", "DDoS LOIC-UDP"]
+    botnet: ["Bot"]
+  # columns that identify the capture environment rather than behaviour (dropped always)
+  identifier_patterns: ["flow_id", "flowid", "src_ip", "dst_ip", "source_ip", "destination_ip",
+                        "ip_src", "ip_dst", "src_port", "source_port", "sport", "timestamp", "time_stamp"]
+  # header metadata: kept or dropped as a sensitivity test
+  header_patterns: ["dst_port", "destination_port", "dport", "protocol", "ip_prot", "proto"]
+  test_benign_frac: 0.2
+  val_benign_frac: 0.2
+
+baf:
+  base_file: Base            # file stem inside baf_dir
+  drift_variant: Variant V   # separability shift after month 5 (Jesus et al., 2022)
+  train_months: [0, 1, 2, 3, 4]
+  val_months: [5]
+  test_months: [6, 7]
+  # features an applicant/attacker can plausibly change for a single application (RQ2)
+  mutable_features: ["name_email_similarity", "email_is_free", "phone_home_valid", "phone_mobile_valid",
+                     "session_length_in_minutes", "device_os", "keep_alive_session", "has_other_cards",
+                     "proposed_credit_limit", "foreign_request", "source"]
+  perturbation_budgets: [1, 2, 3]
+  perturbation_trials: 20
+
+monitoring:
+  window_size: 2000
+  noise_boot: 30
+  burn_in_months: [2, 3]     # BAF: months used to calibrate firing thresholds (not monitored)
+  label_delay_months: 2      # labels for month t are assumed known at month t+2
+  recall_drop_delta: 0.10    # a window is "degraded" if recall@1%FPR falls >= 10 points
+
+models:
+  fast: false                # true = smaller ensembles for a quick end-to-end check

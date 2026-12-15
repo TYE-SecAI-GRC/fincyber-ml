@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "When Detectors Meet the Unseen: Out-of-Distribution Generalization, Temporal Drift and Attribution Stability of Machine Learning Models for Financial Cyber-Fraud Detection"
+authors:
+  - family-names: Eom
+    given-names: Tae Yeon
+    affiliation: "The University of Texas at Austin"
+date-released: 2026-11-26
+url: "https://github.com/TYE-SecAI-GRC/fincyber-ml"
+repository-code: "https://github.com/TYE-SecAI-GRC/fincyber-ml"
+license: MIT
+type: software
+keywords:
+  - out-of-distribution generalization
+  - concept drift
+  - intrusion detection
+  - fraud detection
+  - explainability
+  - model risk management

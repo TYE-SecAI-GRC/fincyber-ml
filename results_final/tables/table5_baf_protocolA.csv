@@ -1,0 +1,16 @@
+train_data,test,model,recall_fpr1,recall_fpr5,auroc,pr_auc
+base,base_test,isolation_forest,0.027,0.114,0.57,0.018
+base,base_test,lightgbm,0.265,0.533,0.888,0.183
+base,base_test,logreg,0.185,0.461,0.878,0.15
+base,base_test,random_forest,0.175,0.499,0.877,0.152
+base,base_test,xgboost,0.26,0.541,0.891,0.189
+base,variant_test_scored_by_base_model,isolation_forest,0.035,0.123,0.523,0.012
+base,variant_test_scored_by_base_model,lightgbm,0.302,0.573,0.868,0.123
+base,variant_test_scored_by_base_model,logreg,0.227,0.512,0.858,0.103
+base,variant_test_scored_by_base_model,random_forest,0.217,0.539,0.852,0.104
+base,variant_test_scored_by_base_model,xgboost,0.309,0.583,0.871,0.131
+drift_variant,drift_variant_test,isolation_forest,0.019,0.081,0.498,0.011
+drift_variant,drift_variant_test,lightgbm,0.159,0.352,0.771,0.066
+drift_variant,drift_variant_test,logreg,0.131,0.351,0.821,0.072
+drift_variant,drift_variant_test,random_forest,0.106,0.333,0.8,0.057
+drift_variant,drift_variant_test,xgboost,0.168,0.358,0.777,0.072

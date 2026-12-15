@@ -1,0 +1,9 @@
+seed,model,budget_k,recall_fpr1,recall_fpr5
+0,logreg,0,0.188,0.441
+0,logreg,1,0.041,0.197
+0,logreg,2,0.012,0.129
+0,logreg,3,0.007,0.086
+0,lightgbm,0,0.26,0.531
+0,lightgbm,1,0.092,0.259
+0,lightgbm,2,0.046,0.186
+0,lightgbm,3,0.02,0.13
